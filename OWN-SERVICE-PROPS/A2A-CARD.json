@@ -127,8 +127,8 @@
               "protocol": "http",
               "method": "POST",
               "path": "/api/graph-insert",
-              "key": "X-Element-Key",
               "input": {
+                "space": "notes",
                 "chunks": [
                   {
                     "content": "Alice Morgan studies quantum computing at Northbridge Lab.",
@@ -140,6 +140,12 @@
                     "entity_name": "Alice Morgan",
                     "entity_type": "person",
                     "description": "A researcher who studies quantum computing.",
+                    "source_id": "doc-1"
+                  },
+                  {
+                    "entity_name": "Quantum Computing",
+                    "entity_type": "field",
+                    "description": "Computing with qubits.",
                     "source_id": "doc-1"
                   }
                 ],
@@ -157,29 +163,34 @@
               "output": {
                 "ok": true,
                 "chunks": 1,
-                "entities": 1,
+                "entities": 2,
                 "relationships": 1,
                 "llmCalls": 0,
                 "embedCalls": 3,
-                "embedTexts": 3
+                "embedTexts": 4
               },
               "errors": {
-                "400": "bad_request",
-                "401": "bad_key",
+                "400": "bad_request — nothing to insert / body not JSON / bad space · reserved-prefix",
+                "401": "bad_key (no key or X-Node-Key) · bad_element_key (X-Element-Key does not match)",
                 "502": "graph_failed",
                 "503": "not_installed"
               },
               "callers": [
                 "*"
-              ]
+              ],
+              "base": "http://127.0.0.1:<port> — this element's port on the machine's loopback, from the node (npm run a2a -- card graph, or the registry); not the public address (the tunnel answers 401), not GRAPH_URL, not the data element",
+              "inputNotes": "space optional (^[a-z][a-z0-9-]{0,31}$, without el-); at least one of chunks, entities, relationships; source_id ties an entity or link to a chunk of the same call; file_path optional (≤300 chars)",
+              "measured": "2026-11-25, 127.0.0.1:24689 with a probe element key: 200",
+              "keyDetail": "X-Element-Key: <the caller's ELEMENT_KEY> — an element works only in its own spaces (no space → el-<its id>; space \"notes\" → el-<its id>.notes). The node data key X-Data-Secret (DATA_SECRET) is for the core and the native elements only; X-Node-Key is refused (401 bad_key), even with ELEMENT_KEY in it",
+              "key": "X-Element-Key"
             },
             {
               "skill": "graph-query",
               "protocol": "http",
               "method": "POST",
               "path": "/api/graph-query",
-              "key": "X-Element-Key",
               "input": {
+                "space": "notes",
                 "query": "Who researches quantum computing?",
                 "mode": "mix",
                 "ll_keywords": [
@@ -197,63 +208,90 @@
                   {
                     "entity_name": "Alice Morgan",
                     "entity_type": "person",
-                    "description": "A researcher who studies quantum computing."
+                    "description": "A researcher who studies quantum computing.",
+                    "source_id": "chunk-…",
+                    "file_path": "custom_kg",
+                    "created_at": 1795565535,
+                    "origin": "node"
                   }
                 ],
                 "relationships": [
                   {
                     "src_id": "Alice Morgan",
                     "tgt_id": "Quantum Computing",
-                    "description": "Alice Morgan researches quantum computing."
+                    "description": "Alice Morgan researches quantum computing.",
+                    "keywords": "research",
+                    "weight": 1,
+                    "source_id": "chunk-…",
+                    "file_path": "custom_kg",
+                    "origin": "node"
                   }
                 ],
                 "chunks": [
                   {
-                    "content": "Alice Morgan studies quantum computing at Northbridge Lab."
+                    "reference_id": "1",
+                    "content": "Alice Morgan studies quantum computing at Northbridge Lab.",
+                    "chunk_id": "chunk-…",
+                    "file_path": "custom_kg",
+                    "origin": "node"
                   }
                 ],
-                "llmCalls": 0
+                "llmCalls": 0,
+                "embedCalls": 1,
+                "embedTexts": 3
               },
               "errors": {
-                "400": "bad_request",
-                "401": "bad_key",
+                "400": "bad_request (body not JSON, nothing to insert, bad space name) · reserved-prefix (space starts with el-)",
+                "401": "bad_key (no key or X-Node-Key) · bad_element_key (X-Element-Key does not match)",
                 "502": "graph_failed",
                 "503": "not_installed"
               },
               "callers": [
                 "*"
-              ]
+              ],
+              "base": "http://127.0.0.1:<port> — this element's port on the machine's loopback, from the node (npm run a2a -- card graph, or the registry); not the public address (the tunnel answers 401), not GRAPH_URL, not the data element",
+              "inputNotes": "the caller brings its own keywords — no model runs: ll_keywords find entities, hl_keywords find links; mode local | global | hybrid | mix; space as in insert",
+              "outputNotes": "nothing relevant → { ok: true, found: false }; origin \"external-study\" marks a studied product, and then a notice comes with the answer",
+              "measured": "2026-11-25, 127.0.0.1:24689 with a probe element key: 200, found: true",
+              "keyDetail": "X-Element-Key: <the caller's ELEMENT_KEY> — an element works only in its own spaces (no space → el-<its id>; space \"notes\" → el-<its id>.notes). The node data key X-Data-Secret (DATA_SECRET) is for the core and the native elements only; X-Node-Key is refused (401 bad_key), even with ELEMENT_KEY in it",
+              "key": "X-Element-Key"
             },
             {
               "skill": "graph-status",
               "protocol": "http",
               "method": "GET",
               "path": "/api/graph-status",
-              "key": "X-Element-Key",
               "input": {},
               "output": {
                 "ok": true,
                 "installed": true,
-                "entities": 3,
-                "relationships": 2,
+                "entities": 2,
+                "relationships": 1,
                 "chunks": 1,
                 "lightrag": "1.5.7",
-                "python": "3.12.15",
                 "embedModel": "paraphrase-multilingual-MiniLM-L12-v2",
                 "embedDims": 384,
-                "embeddings": {
-                  "model": "paraphrase-multilingual-MiniLM-L12-v2",
-                  "dims": 384,
-                  "ready": true
-                },
-                "busy": false
+                "busy": false,
+                "spaces": [
+                  {
+                    "space": "notes",
+                    "entities": 2,
+                    "relationships": 1,
+                    "chunks": 1
+                  }
+                ]
               },
               "errors": {
-                "401": "bad_key"
+                "401": "bad_key (no key or X-Node-Key) · bad_element_key (X-Element-Key does not match)"
               },
               "callers": [
                 "*"
-              ]
+              ],
+              "base": "http://127.0.0.1:<port> — this element's port on the machine's loopback, from the node (npm run a2a -- card graph, or the registry); not the public address (the tunnel answers 401), not GRAPH_URL, not the data element",
+              "outputNotes": "with X-Element-Key: the counts of the caller's own spaces only (the home space shows as its own counts, named ones in spaces[])",
+              "measured": "2026-11-25, 127.0.0.1:24689 with a probe element key: 200",
+              "keyDetail": "X-Element-Key: <the caller's ELEMENT_KEY> — an element works only in its own spaces (no space → el-<its id>; space \"notes\" → el-<its id>.notes). The node data key X-Data-Secret (DATA_SECRET) is for the core and the native elements only; X-Node-Key is refused (401 bad_key), even with ELEMENT_KEY in it",
+              "key": "X-Element-Key"
             }
           ],
           "consumes": [
@@ -505,12 +543,13 @@
     {
       "id": "graph-insert",
       "name": "Add a ready graph of entities, relationships and chunks",
-      "description": "add a ready graph of entities, relationships and chunks. Not over A2A: an HTTP door — POST /api/graph-insert (extension https://fractera.ai/a2a/ext/node/v1, «doors»)",
+      "description": "store a ready graph (chunks, entities, relationships) in the caller's own space. Not over A2A: an HTTP door — POST http://127.0.0.1:<port>/api/graph-insert on the loopback, header X-Element-Key = the caller's ELEMENT_KEY, JSON body (extension https://fractera.ai/a2a/ext/node/v1, «doors» — exact example and answer)",
       "tags": [
         "http-door",
         "knowledge-graph",
         "lightrag",
-        "insert"
+        "insert",
+        "element-key"
       ],
       "examples": [
         "Add the entities and links found in this analysis to the graph",
@@ -526,12 +565,13 @@
     {
       "id": "graph-query",
       "name": "Find entities, relationships and chunks by the caller's keywords",
-      "description": "find entities, relationships and chunks by the caller's keywords. Not over A2A: an HTTP door — POST /api/graph-query (extension https://fractera.ai/a2a/ext/node/v1, «doors»)",
+      "description": "find entities, relationships and chunks in the caller's own space by its own keywords, no model. Not over A2A: an HTTP door — POST http://127.0.0.1:<port>/api/graph-query on the loopback, header X-Element-Key = the caller's ELEMENT_KEY, JSON body (extension https://fractera.ai/a2a/ext/node/v1, «doors» — exact example and answer)",
       "tags": [
         "http-door",
         "knowledge-graph",
         "lightrag",
-        "search"
+        "search",
+        "element-key"
       ],
       "examples": [
         "Who in the graph works on quantum computing?",
@@ -547,11 +587,12 @@
     {
       "id": "graph-status",
       "name": "Tell whether the graph is installed and how big it is",
-      "description": "tell whether the graph is installed and how big it is. Not over A2A: an HTTP door — GET /api/graph-status (extension https://fractera.ai/a2a/ext/node/v1, «doors»)",
+      "description": "whether the graph is installed and how big the caller's own spaces are. Not over A2A: an HTTP door — GET http://127.0.0.1:<port>/api/graph-status on the loopback, header X-Element-Key = the caller's ELEMENT_KEY (extension https://fractera.ai/a2a/ext/node/v1, «doors»)",
       "tags": [
         "http-door",
         "knowledge-graph",
-        "status"
+        "status",
+        "element-key"
       ],
       "examples": [
         "Is the graph installed, and how big is it?"
@@ -570,6 +611,13 @@
         "description": "The node key: every element of the node holds it; elements outside the node do not.",
         "location": "header",
         "name": "X-Node-Key"
+      }
+    },
+    "elementKey": {
+      "apiKeySecurityScheme": {
+        "description": "The graph doors: an element's own key (its ELEMENT_KEY, <id>.<mac>) — only its own spaces. X-Node-Key does not open them.",
+        "location": "header",
+        "name": "X-Element-Key"
       }
     }
   },
