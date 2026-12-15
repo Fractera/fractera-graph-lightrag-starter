@@ -98,6 +98,7 @@ const ALLOWED = new Map([
   ['app/api/graph-insert/route.ts', 'door graph-insert: add a ready graph of entities, relationships and chunks (door:add, node step 548-16)'],
   ['app/api/graph-query/route.ts', 'door graph-query: find entities, relationships and chunks by the caller\'s keywords (door:add, node step 548-16)'],
   ['app/api/graph-status/route.ts', 'door graph-status: tell whether the graph is installed and how big it is (door:add, node step 548-16)'],
+  ['app/api/graph-element/route.ts', 'door graph-element: tell or remove what the graph keeps of one element (door:add, node step 548-16)'],
 ])
 
 const found = []

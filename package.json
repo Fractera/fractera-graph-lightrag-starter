@@ -97,7 +97,8 @@
     "tool:take": "node scripts/tool-take.mjs",
     "tool:own": "node scripts/tool-own.mjs",
     "tool:new": "node scripts/tool-new.mjs",
-    "browser": "node scripts/browser.mjs"
+    "browser": "node scripts/browser.mjs",
+    "test:graph-element": "node app/api/graph-element/graph-element.test.mjs"
   },
   "dependencies": {
     "@a2a-js/sdk": "1.3.0",

@@ -292,6 +292,66 @@
               "measured": "2026-11-25, 127.0.0.1:24689 with a probe element key: 200",
               "keyDetail": "X-Element-Key: <the caller's ELEMENT_KEY> — an element works only in its own spaces (no space → el-<its id>; space \"notes\" → el-<its id>.notes). The node data key X-Data-Secret (DATA_SECRET) is for the core and the native elements only; X-Node-Key is refused (401 bad_key), even with ELEMENT_KEY in it",
               "key": "X-Element-Key"
+            },
+            {
+              "skill": "graph-element",
+              "protocol": "http",
+              "method": "GET",
+              "path": "/api/graph-element",
+              "key": "X-Data-Secret",
+              "input": {
+                "query": "?element=dqtfc"
+              },
+              "output": {
+                "ok": true,
+                "element": "dqtfc",
+                "held": {
+                  "count": 2,
+                  "bytes": 48213
+                }
+              },
+              "errors": {
+                "400": "bad_request — element must match ^[a-z][a-z0-9]{4,23}$",
+                "401": "bad_key · bad_element_key",
+                "403": "node_only",
+                "503": "busy · setup"
+              },
+              "callers": [
+                "core"
+              ],
+              "base": "http://127.0.0.1:<port> — this element's port on the machine's loopback",
+              "outputNotes": "count — the element's space folders (el-<id>, el-<id>.<name>, memory-<id>), bytes — their files; an element with nothing → the same 200 with zeros",
+              "keyDetail": "X-Data-Secret: the node data key (DATA_SECRET) — the core alone, when the architect deletes an element; X-Element-Key → 403 node_only, no key or X-Node-Key → 401 bad_key"
+            },
+            {
+              "skill": "graph-element",
+              "protocol": "http",
+              "method": "DELETE",
+              "path": "/api/graph-element",
+              "key": "X-Data-Secret",
+              "input": {
+                "query": "?element=dqtfc"
+              },
+              "output": {
+                "ok": true,
+                "element": "dqtfc",
+                "removed": {
+                  "count": 2,
+                  "bytes": 48213
+                }
+              },
+              "errors": {
+                "400": "bad_request — element must match ^[a-z][a-z0-9]{4,23}$",
+                "401": "bad_key · bad_element_key",
+                "403": "node_only",
+                "503": "busy · setup"
+              },
+              "callers": [
+                "core"
+              ],
+              "base": "http://127.0.0.1:<port> — this element's port on the machine's loopback",
+              "outputNotes": "count — the element's space folders (el-<id>, el-<id>.<name>, memory-<id>), bytes — their files; an element with nothing → the same 200 with zeros",
+              "keyDetail": "X-Data-Secret: the node data key (DATA_SECRET) — the core alone, when the architect deletes an element; X-Element-Key → 403 node_only, no key or X-Node-Key → 401 bad_key"
             }
           ],
           "consumes": [
@@ -596,6 +656,27 @@
       ],
       "examples": [
         "Is the graph installed, and how big is it?"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "graph-element",
+      "name": "Tell or remove what the graph keeps of one element",
+      "description": "what the graph keeps of one element (GET) and its removal when the core deletes that element (DELETE): the spaces el-<id>, el-<id>.<name> and memory-<id>; the shared graph, the node's spaces and other elements are never touched. Not over A2A: an HTTP door — GET|DELETE http://127.0.0.1:<port>/api/graph-element?element=<id> on the loopback, header X-Data-Secret = the node data key (extension https://fractera.ai/a2a/ext/node/v1, «doors»)",
+      "tags": [
+        "http-door",
+        "knowledge-graph",
+        "element-deletion",
+        "node-data-key"
+      ],
+      "examples": [
+        "What does the graph keep of element dqtfc?",
+        "The element dqtfc is deleted: remove its spaces from the graph."
       ],
       "inputModes": [
         "application/json"

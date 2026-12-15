@@ -5,3 +5,4 @@ export function installed(): { uv: string; python: string; lightrag: string; loc
 export function runGraph(op: 'insert' | 'query', request: unknown): Promise<GraphRun>
 export function graphStatus(): Promise<GraphRun>
 export function toHttp(run: GraphRun): DoorAnswer
+export function inTurn<T>(fn: () => T | Promise<T>): Promise<T>

@@ -2,8 +2,9 @@
 
 **Active step:** none.
 
-**Last change:** step 1 closed — the passport and the A2A card tell a caller the graph's address (loopback port), its key
-(X-Element-Key = ELEMENT_KEY; X-Node-Key refused) and exact JSON (core step 859-3). `development-docs/steps-done/1.md`.
+**Last change:** step 2 closed — node step 978: the door `/api/graph-element?element=<id>` (GET held, DELETE removed; the node data key
+only) clears a deleted element's spaces `el-<id>`, `el-<id>.<name>`, `memory-<id>`. `development-docs/steps-done/2.md`. Not deployed,
+not pushed — the core releases it.
 
 **Next action:** wait for the person's task.
 
@@ -11,4 +12,4 @@
 
 ## The person's latest decisions (verbatim)
 
-(none yet)
+- Roma, 2026-12-15 (through the core): «Почини удаление, чтобы чистило хранилища».

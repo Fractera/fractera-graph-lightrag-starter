@@ -46,6 +46,7 @@ other caller.
 | `services/graph/graph.py` | the graph: `insert`, `query`, `status`; JSON in on stdin, one line out |
 | `lib/graph/run.mjs` | the queue of runs and the answers of the doors |
 | `app/api/graph-insert`, `graph-query`, `graph-status` | the doors for the node and its elements (header `X-Data-Secret` — the node, `X-Element-Key` — an element; node step 654-4) |
+| `app/api/graph-element` | the core's door when an element is deleted: GET what the graph keeps of it, DELETE all of it (`X-Data-Secret` only; node step 978) |
 | `lib/graph/whose.mjs`, `lib/element-key.mjs` | who calls and in whose space (654-4); the element key, word for word the stores' copy |
 | `app/[lang]/(protectedLayer)/admin/_pages/graph` | the page «Knowledge graph» for the architect: the size of the graph and a search |
 | `<SERVICE_DATA_DIR>/lightrag/` | the graph itself (an absolute path, outside every build) |
@@ -123,6 +124,15 @@ the space did; `space: "Bad/Name"` — 400.
 - **The node** works as before on the shared graph and on any space by its full name (`el-root.proof`), and never writes under `el-`
   (400 `reserved-prefix`): a record of the node there would be found by an element as its own.
 - A question to a space nobody wrote into answers `found: false` and makes no folder.
+
+**An element deleted — its place cleared (node step 978).** Roma, 2026-12-15: «Почини удаление, чтобы чистило хранилища». When the
+architect deletes an element, the core calls `http://127.0.0.1:<port>/api/graph-element?element=<id>` with the node data key
+`X-Data-Secret` (an element's own key → 403 `node_only`, no key or `X-Node-Key` → 401). `GET` → `{ ok, element, held: { count, bytes } }`,
+nothing changed; `DELETE` → `{ ok, element, removed: { count, bytes } }`, and an element with nothing answers the same 200 with zeros.
+`count` is the element's space folders — exactly `el-<id>`, `el-<id>.<any name>` and `memory-<id>` (the deep memory's space for it) —
+and `bytes` their files. The id must match `^[a-z][a-z0-9]{4,23}$` (else 400); the shared graph, the node's own spaces (`memory`,
+`memory-root`) and every other element — `el-<id>x` included — stay. The removal waits its turn in the graph's queue and holds graph.py's
+lock, so no run writes into a folder being removed. Samples: `npm run test:graph-element`.
 - **What it does not do:** every space lies in this element's folder on the disk; all elements run as one user of the computer, and an
   element's agent is held off the neighbours' files by the node's boundary hook on named paths, not by the operating system. An entity
   cannot be deleted yet — a space folder is removed by the architect.
