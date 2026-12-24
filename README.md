@@ -1,7 +1,7 @@
-# Knowledge graph for AI agents on LightRAG, no LLM calls
+# LightRAG starter: a self-hosted knowledge graph for AI agents, no LLM calls
 
 <p align="center">
-  <a href="https://fractera.ai/en/ai-workspace-architect/knowledge-graph-without-llm"><img src="public/images/readme/knowledge-graph-for-ai-agents.jpg" alt="Fractera | Knowledge graph for AI agents on LightRAG, no LLM calls" width="880"></a>
+  <a href="https://fractera.ai/en/starters/knowledge-graph"><img src="public/images/readme/knowledge-graph-starter.jpg" alt="Fractera | LightRAG starter: a self-hosted knowledge graph for AI agents, no LLM calls" width="880"></a>
 </p>
 
 **Agents learn something once and find it by its links.** This service is the knowledge graph of a [Fractera](https://github.com/Fractera/web4-node-starter-kit) node. It keeps things and the ties between them, and neither saving nor searching calls a language model.
@@ -37,13 +37,13 @@
 
 **One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
 
-[Get it free](#get-it-free) · [What it does](#what-it-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+[Get it free](#get-it-free) · [What it does](#what-the-lightrag-starter-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
 
 <p align="center">
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-## What it does
+## What the LightRAG starter does
 
 - **Things and their links.** A page, a library, a person, and what ties them together, with the piece of text it came from.
 - **No model on the way.** The agent brings ready facts and its keywords; vectors are counted on the same machine.
@@ -51,11 +51,13 @@
 - **Where it came from.** Knowledge taken from a studied outside product is marked, so an agent does not mistake it for your own code.
 - **«Nothing found» is an answer.** You set how close is close enough, and a far question gets an empty result, not the nearest nonsense.
 
+For example: in autumn the agent noted who sells clay to the studio. In March the clay is late, and a question about clay and supply brings the supplier, the buyer and the note itself.
+
 ## How it works
 
 There is no graph process waiting in memory. Each call starts Python for one operation, takes about two seconds and about 200 MB, and ends. The calls stand in a queue.
 
-More about it: [Knowledge graph and vectors without an LLM](https://fractera.ai/en/ai-workspace-architect/knowledge-graph-without-llm).
+The same starter told at length, with a call you can copy: [LightRAG starter](https://fractera.ai/en/starters/knowledge-graph). The idea behind it: [Knowledge graph and vectors without an LLM](https://fractera.ai/en/ai-workspace-architect/knowledge-graph-without-llm).
 
 ## Where it ends
 
