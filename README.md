@@ -59,7 +59,7 @@ In autumn the agent noted who sells clay to the studio. In March the clay is lat
 
 The deep memory and the search for skills live on links. A graph that needs a paid model would leave people without a key with neither, so we removed that step and gave the engine to every server.
 
-## Claude Code lives inside: finish it for yourself
+## A Claude Code agent lives inside: finish it for yourself
 
 Read the limits below as a list of ideas. The Claude Code agent in this repository's folder can add the deletion of a fact or a picture of the graph for your node, because the code is open and small.
 
