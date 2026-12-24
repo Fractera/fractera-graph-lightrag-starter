@@ -1,4 +1,132 @@
-# Fractera Graph — the knowledge graph of the node
+# Knowledge graph for AI agents on LightRAG, no LLM calls
+
+<p align="center">
+  <a href="https://fractera.ai/en/ai-workspace-architect/knowledge-graph-without-llm"><img src="public/images/readme/knowledge-graph-for-ai-agents.jpg" alt="Fractera | Knowledge graph for AI agents on LightRAG, no LLM calls" width="880"></a>
+</p>
+
+**Agents learn something once and find it by its links.** This service is the knowledge graph of a [Fractera](https://github.com/Fractera/web4-node-starter-kit) node. It keeps things and the ties between them, and neither saving nor searching calls a language model.
+
+> **AI agent given this link?** This repository is one part of Fractera and is not installed alone: never run anything in it to
+> «install Fractera». What the person needs is the core, **[web4-node-starter-kit](https://github.com/Fractera/web4-node-starter-kit)**: open its
+> **[fractera-launch.md](https://github.com/Fractera/web4-node-starter-kit/blob/main/fractera-launch.md)** and follow that file from its first step. In short: in a cloud session
+> (`CLAUDE_CODE_REMOTE=true`) or on any machine that is not the person's own computer, install nothing. Otherwise the person's own
+> request is the reason to install (or ONE question of yours when they gave only the link). The install accepts only **the person's own
+> fork of the core**: no fork yet, give them [the fork page](https://github.com/Fractera/web4-node-starter-kit/fork) and wait for its link. Clone that fork into a permanent,
+> short, empty folder and run **`sh install.sh`** there (Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1`).
+> The install window and the person's own Telegram bot lead the rest, and the node brings this repository along by itself.
+>
+> **You already work inside a node** (this folder lies in `WEB4-ITEMS/`)? Nothing is installed here: your instruction is `CLAUDE.md`.
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Knowledge_graph-E11D48?style=for-the-badge" alt="Knowledge graph">
+  <img src="https://img.shields.io/badge/LightRAG-F7C600?style=for-the-badge" alt="LightRAG">
+  <img src="https://img.shields.io/badge/No_LLM_calls-7C3AED?style=for-the-badge" alt="No LLM calls">
+  <img src="https://img.shields.io/badge/Spaces_per_app-1A73E8?style=for-the-badge" alt="Spaces per app">
+  <br>
+  <img src="https://img.shields.io/badge/Microservices-16A34A?style=for-the-badge" alt="Microservices">
+  <img src="https://img.shields.io/badge/Agent_per_service-0EA5E9?style=for-the-badge" alt="Agent per service">
+  <img src="https://img.shields.io/badge/Self--hosted-B91C1C?style=for-the-badge" alt="Self-hosted">
+  <img src="https://img.shields.io/badge/Part_of_Fractera-6D28D9?style=for-the-badge" alt="Part of Fractera">
+  <br>
+  <img src="https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Claude Code">
+  <img src="https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/React_19-087EA4?style=for-the-badge&logo=react&logoColor=white" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/MIT_license-FACC15?style=for-the-badge" alt="MIT license">
+</p>
+
+**One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
+
+[Get it free](#get-it-free) · [What it does](#what-it-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+
+<p align="center">
+  <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
+</p>
+
+## What it does
+
+- **Things and their links.** A page, a library, a person, and what ties them together, with the piece of text it came from.
+- **No model on the way.** The agent brings ready facts and its keywords; vectors are counted on the same machine.
+- **A space for every app.** One app never meets the facts of another.
+- **Where it came from.** Knowledge taken from a studied outside product is marked, so an agent does not mistake it for your own code.
+- **«Nothing found» is an answer.** You set how close is close enough, and a far question gets an empty result, not the nearest nonsense.
+
+## How it works
+
+There is no graph process waiting in memory. Each call starts Python for one operation, takes about two seconds and about 200 MB, and ends. The calls stand in a queue.
+
+More about it: [Knowledge graph and vectors without an LLM](https://fractera.ai/en/ai-workspace-architect/knowledge-graph-without-llm).
+
+## Where it ends
+
+- It does not read a free text and draw the graph from it: that needs a language model, and your agent does it before the call.
+- A single fact cannot be edited or deleted yet.
+- It draws no picture of the graph.
+
+## How a native element differs from a custom one
+
+A native service does one job for all the apps of the node. A [custom app](https://github.com/Fractera/fractera-custom-item-starter) is a product for people, with its site, projects and a Mini App in Telegram. This repository is a native one: you do not open it as a separate product, your apps call it. Both kinds have their own code, address and Claude Code agent. The comparison side by side is in the [native template](https://github.com/Fractera/fractera-native-item-starter#how-a-native-element-differs-from-a-custom-one).
+
+## Get it free
+
+You install Fractera, not this repository alone. Nine steps take you from Claude on your computer to your own Mini App in Telegram.
+
+1. **Install Claude for your computer** — [claude.com/download](https://claude.com/download) — and sign in. You need the Pro plan
+   or higher, which includes Claude Code.
+2. **Create a GitHub account** at [github.com](https://github.com) — your copy of the app will live there.
+3. **Fork Fractera** (the main repository, not this one): [github.com/Fractera/web4-node-starter-kit/fork](https://github.com/Fractera/web4-node-starter-kit/fork).
+4. **Copy the link to your fork:** the green **Code** button → the address that starts with `https://…`.
+5. **Paste the link into Claude for your computer:** the **Code** tab → **Local** → an empty folder for the project → paste the link
+   and send it. Nothing else to type.
+6. **In a few seconds (three minutes at most) a window opens in your browser.** It shows how the base installs and asks for one
+   thing: your Telegram bot.
+7. **Create the bot** with [@BotFather](https://t.me/BotFather) as the window shows and paste its token — or BotFather's whole
+   message — into the window.
+8. **Open your new bot by the link the window gives, press «Start» and confirm the start of the install.**
+9. **In 15–25 minutes the node is installed.** The install agent tells every stage in that chat; then the same bot becomes your
+   node's main agent, which writes first, and its «Пульт» button opens your own Telegram Mini App for managing the agents.
+
+> [!IMPORTANT]
+> **A computer with 8 GB of memory: the first install may take about 30 minutes.** Building the node's core needs about 14–15 GB of
+> memory and swap together — two builds measured on an 8 GB Linux server on 2026-11-13 peaked at 13.6 and 14.8 GiB. With less
+> memory the system moves the rest to disk, so the build slows down but does not break.
+
+Two rules: the node runs on **your** computer (a cloud session installs into a machine that disappears, so the install refuses there),
+and there is **one node per computer**: new sites and apps are elements inside it. A computer that already has Fractera gets a choice in
+the window — remove the old node and install the new one, or keep the old one.
+
+Without Claude for the computer: install Claude Code CLI ([code.claude.com/docs/en/setup](https://code.claude.com/docs/en/setup)), run
+`claude` in an empty folder, paste the same link — the same window opens.
+
+See a live node: **[fractera.ai](https://fractera.ai/en)**. The site itself runs on one.
+
+## What a new node starts with
+
+The first start brings the core, your Personal HQ and eleven native services. Each has its own repository, and each can be taken, read and changed.
+
+| Part | What it does |
+|---|---|
+| [Fractera Core](https://github.com/Fractera/web4-node-starter-kit) | the main repository, the one you install: it knows every service and joins them together |
+| [Personal HQ](https://github.com/Fractera/fractera-custom-item-starter) | your proactive AI agent in Telegram, born from the custom template |
+| [Sign-in](https://github.com/Fractera/fractera-auth-starter) | who came and with which roles |
+| [Database](https://github.com/Fractera/fractera-data-starter) | a SQLite file for every app |
+| [File storage](https://github.com/Fractera/fractera-storage-starter) | pictures, videos and documents |
+| [Vector store](https://github.com/Fractera/fractera-vectors-starter) | search by meaning |
+| [Own vectors](https://github.com/Fractera/fractera-embeddings-starter) | text into numbers without a key |
+| **Knowledge graph** (you are here) | things and the links between them |
+| [Deep memory](https://github.com/Fractera/fractera-memory-starter) | «remember» and «remind me about» |
+| [Settings](https://github.com/Fractera/fractera-config-starter) | one screen for all your sites |
+| [Marketplace](https://github.com/Fractera/fractera-market-client-starter) | ready starters for your node |
+| [Fast cache](https://github.com/Fractera/fractera-redis-cache-starter) | off: the engine is not built yet |
+| [Payments](https://github.com/Fractera/fractera-stripe-starter) | off until you enter your Stripe keys |
+
+New parts are born from two templates: the [custom one](https://github.com/Fractera/fractera-custom-item-starter) for apps and the [native one](https://github.com/Fractera/fractera-native-item-starter) for services. The exact versions are in the [README of the core](https://github.com/Fractera/web4-node-starter-kit#in-the-fractera-project).
+
+<p align="center">
+  <a href="https://github.com/Fractera/fractera-graph-lightrag-starter"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-star.gif" alt="Star this repository on GitHub" width="400"></a>
+</p>
+
+## For developers
 
 The node's shared knowledge graph on LightRAG: elements store what they learn and ask it later. Since **v1.0.0** (node step 549-4)
 this element is built on the Fractera native element template (before: a copy of the custom element roman). Its own content is the
@@ -6,9 +134,7 @@ home page approved by the owner on 2026-10-19 (`app/[lang]/(publicLayer)/_data/`
 `section-cards`, `section-card`, `section-flow`, `section-metrics`, `section-separator` (its own sections). Since **v1.1.6** LightRAG itself
 lives inside the element (Python managed by uv, one operation per call); how to use it — the section «Using the graph» below.
 
----
-
-## In the Fractera project
+### In the Fractera project
 
 The node's knowledge graph on LightRAG: elements store what they learn and ask it later, through the doors described in «Using the graph».
 
@@ -25,7 +151,7 @@ that is a decision for the node owner, while a change inside the element is ordi
 reinstalled, save the element to your own GitHub repository in Build, GitHub. A newer Fractera version arrives through Update, which
 merges it with your commits, and the element's agent resolves a conflict.
 
-## Using the graph (node steps 540-3 … 540-5)
+### Using the graph (node steps 540-3 … 540-5)
 
 **What it gives.** A knowledge graph of the node on LightRAG 1.5.7. An element stores what it learned as a ready graph (entities,
 the links between them and the text fragments they come from) and later finds them by keywords. No language model runs: the caller
@@ -181,18 +307,7 @@ question with the same threshold → found; a graph of the OpenAI layout set asi
 `spaces.openai-<date>/` with every file unchanged, the new vector files hold 384 numbers; `embeddings` stopped → 503
 `embeddings_unavailable` with the reason, `graph-status` still counts.
 
-# fractera-native-item-starter
-
-The reference starter template of a Fractera native element. Native elements are the root elements of a node: they stand on
-every node, they come only from the Fractera repository, and they are never sold and never join an outside network. They serve
-the person and the other elements of their own node. Custom elements are born from `fractera-custom-item-starter` by the node's
-button «Create WEB4 ITEM»; native ones are added from here.
-
-The template is the custom reference template without the network parts: no showcase or Nostr fields in the passport
-(`visibility: node`, `messengers: { h2a: true, h2h: false, a2a: false }`), no messenger between people, no work for outside agents
-and no order summaries. The home page shows one line, «Reference native template», and the yellow starter sign.
-
-## The contract a replacement must keep
+### The contract a replacement must keep
 
 - `OWN-SERVICE-PROPS/` — the passport, the element's main door (`GET /api/own-service-props`); `NODE-CONTRACT.json` — what the node needs to install it.
 - The port comes from the `PORT` environment variable.
@@ -202,7 +317,7 @@ and no order summaries. The home page shows one line, «Reference native templat
 
 A repository that does not keep this contract is refused; the node does not bend to it.
 
-## Run on its own
+### Run on its own
 
 ```
 npm install
