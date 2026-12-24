@@ -37,13 +37,53 @@
 
 **One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
 
-[Get it free](#get-it-free) · [What it does](#what-the-lightrag-starter-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+[Get it free](#get-it-free) · [What it solves](#what-the-lightrag-starter-solves) · [What is new](#what-is-new) · [Input and output](#input-and-output) · [Comparison](#compared-with-stock-lightrag-and-graphrag) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
 
 <p align="center">
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-## What the LightRAG starter does
+## What the LightRAG starter solves
+
+Search finds what is similar. Business questions are about links: who supplies this, what breaks if that stops. Graph tools can answer, and they usually send every paragraph to a language model first. This starter runs LightRAG without that step.
+
+In autumn the agent noted who sells clay to the studio. In March the clay is late, and a question about clay and supply brings the supplier, the buyer and the note itself.
+
+## What is new
+
+- **Not one model call.** The agent hands over facts it already has, and every insertion answers with `llmCalls: 0`.
+- **It can say "I do not know".** On 21 test questions with the threshold 0.5 it answered the 12 it should and stayed silent on the other 9.
+- **It rents memory by the call.** Two seconds, about 200 MB, and the process is gone.
+
+## Why every Fractera server has it
+
+The deep memory and the search for skills live on links. A graph that needs a paid model would leave people without a key with neither, so we removed that step and gave the engine to every server.
+
+## What is inside
+
+- Engine: LightRAG 1.5.7, pinned. Things, links, pieces of text.
+- Runtime: Python 3.12 by uv, exact versions. Installed once, starts for one call.
+- Numbers: the service of local embeddings. 384 numbers, no key.
+- Queue: one run at a time, a lock on the data. Two calls do not spoil the graph.
+- Spaces: a folder for each app. Facts of one are never found in another.
+- Doors: Next.js 16.2, HTTP. Insert, query, status.
+
+## Input and output
+
+| Request | It takes | It returns |
+|---|---|---|
+| `POST /api/graph-insert` | pieces of text, things, links | how many were stored and llmCalls: 0 |
+| `POST /api/graph-query` | a question, keywords, one of five modes, a threshold | things, links and texts, or found: false |
+| `GET /api/graph-status` | the key | the size of the graph, versions, busy or free |
+
+```
+POST /api/graph-query
+{ "query": "Why is the clay late?", "mode": "mix",
+  "ll_keywords": ["clay"], "hl_keywords": ["supply"],
+  "threshold": 0.5 }
+```
+
+## What you get
 
 - **Things and their links.** A page, a library, a person, and what ties them together, with the piece of text it came from.
 - **No model on the way.** The agent brings ready facts and its keywords; vectors are counted on the same machine.
@@ -51,7 +91,21 @@
 - **Where it came from.** Knowledge taken from a studied outside product is marked, so an agent does not mistake it for your own code.
 - **«Nothing found» is an answer.** You set how close is close enough, and a far question gets an empty result, not the nearest nonsense.
 
-For example: in autumn the agent noted who sells clay to the studio. In March the clay is late, and a question about clay and supply brings the supplier, the buyer and the note itself.
+## Compared with stock LightRAG and GraphRAG
+
+|  | This starter | Stock LightRAG | Microsoft GraphRAG |
+|---|---|---|---|
+| Who draws the links | your agent, before the call | a language model, one call for each piece of text | a language model |
+| Key for a model | not needed | required in the usual setup | required |
+| Cost of filling | none | tokens for every document | the authors warn: it can be expensive |
+| Reads documents by itself | no | yes, with tables and pictures | yes |
+| Separate spaces by key of the app | yes | workspaces | not described in the README |
+| Deleting a document | no | yes | not described in the README |
+| Picture of the graph | no | yes, a web page | no such page in the README |
+
+The facts about the others are from their own pages, 24 December 2026.
+
+A pile of documents that somebody should read and link for you: stock LightRAG with a model key. Facts that change over time: Graphiti.
 
 ## How it works
 
