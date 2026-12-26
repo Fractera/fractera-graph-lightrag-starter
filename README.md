@@ -43,9 +43,7 @@
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-<img align="left" width="150" height="164" src="public/images/readme/part.webp" alt="Fractera | What the LightRAG starter solves">
-
-## What the LightRAG starter solves
+## <img align="left" width="150" height="164" src="public/images/readme/part.webp" alt="Fractera | What the LightRAG starter solves">What the LightRAG starter solves
 
 Search finds what is similar. Business questions are about links: who supplies this, what breaks if that stops. Graph tools can answer, and they usually send every paragraph to a language model first. This starter runs LightRAG without that step.
 
@@ -59,17 +57,13 @@ In autumn the agent noted who sells clay to the studio. In March the clay is lat
 - **It can say "I do not know".** On 21 test questions with the threshold 0.5 it answered the 12 it should and stayed silent on the other 9.
 - **It rents memory by the call.** Two seconds, about 200 MB, and the process is gone.
 
-<img align="left" width="150" height="164" src="public/images/readme/ai-agent-orchestrator.webp" alt="Fractera | Why every Fractera server has it">
-
-## Why every Fractera server has it
+## <img align="left" width="150" height="164" src="public/images/readme/ai-agent-orchestrator.webp" alt="Fractera | Why every Fractera server has it">Why every Fractera server has it
 
 The deep memory and the search for skills live on links. A graph that needs a paid model would leave people without a key with neither, so we removed that step and gave the engine to every server.
 
 <br clear="left">
 
-<img align="left" width="150" height="164" src="public/images/readme/claude-code-agents.webp" alt="Fractera | A Claude Code agent lives inside: finish it for yourself">
-
-## A Claude Code agent lives inside: finish it for yourself
+## <img align="left" width="150" height="164" src="public/images/readme/claude-code-agents.webp" alt="Fractera | A Claude Code agent lives inside: finish it for yourself">A Claude Code agent lives inside: finish it for yourself
 
 Read the limits below as a list of ideas. The Claude Code agent in this repository's folder can add the deletion of a fact or a picture of the graph for your node, because the code is open and small.
 
@@ -125,9 +119,7 @@ The facts about the others are from their own pages, 24 December 2026.
 
 A pile of documents that somebody should read and link for you: stock LightRAG with a model key. Facts that change over time: Graphiti.
 
-<img align="left" width="150" height="164" src="public/images/readme/knowledge-graph-without-llm.webp" alt="Fractera | How it works">
-
-## How it works
+## <img align="left" width="150" height="164" src="public/images/readme/knowledge-graph-without-llm.webp" alt="Fractera | How it works">How it works
 
 There is no graph process waiting in memory. Each call starts Python for one operation, takes about two seconds and about 200 MB, and ends. The calls stand in a queue.
 
@@ -141,17 +133,13 @@ The same starter told at length, with a call you can copy: [LightRAG starter](ht
 - A single fact cannot be edited or deleted yet.
 - It draws no picture of the graph.
 
-<img align="left" width="150" height="164" src="public/images/readme/microservices-for-ai-agents.webp" alt="Fractera | How a native element differs from a custom one">
-
-## How a native element differs from a custom one
+## <img align="left" width="150" height="164" src="public/images/readme/microservices-for-ai-agents.webp" alt="Fractera | How a native element differs from a custom one">How a native element differs from a custom one
 
 A native service does one job for all the apps of the node. A [custom app](https://github.com/Fractera/fractera-custom-item-starter) is a product for people, with its site, projects and a Mini App in Telegram. This repository is a native one: you do not open it as a separate product, your apps call it. Both kinds have their own code, address and Claude Code agent. The comparison side by side is in the [native template](https://github.com/Fractera/fractera-native-item-starter#how-a-native-element-differs-from-a-custom-one).
 
 <br clear="left">
 
-<img align="left" width="150" height="164" src="public/images/readme/launch-fork.webp" alt="Fractera | Get it free">
-
-## Get it free
+## <img align="left" width="150" height="164" src="public/images/readme/launch-fork.webp" alt="Fractera | Get it free">Get it free
 
 You install Fractera, not this repository alone. Nine steps take you from Claude on your computer to your own Mini App in Telegram.
 
@@ -186,9 +174,7 @@ Without Claude for the computer: install Claude Code CLI ([code.claude.com/docs/
 
 See a live node: **[fractera.ai](https://fractera.ai/en)**. The site itself runs on one.
 
-<img align="left" width="150" height="164" src="public/images/readme/launch-hero.webp" alt="Fractera | What a new node starts with">
-
-## What a new node starts with
+## <img align="left" width="150" height="164" src="public/images/readme/launch-hero.webp" alt="Fractera | What a new node starts with">What a new node starts with
 
 The first start brings the core, your Personal HQ and eleven native services. Each has its own repository, and each can be taken, read and changed.
 
